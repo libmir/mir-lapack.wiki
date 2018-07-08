@@ -2,7 +2,7 @@
 
 The default library that combines all ABIs is [OpenBLAS](https://github.com/xianyi/OpenBLAS).
 
-Note, that OpenBLAS may be compiled without CBLAS and/or LAPACK API. Check that arguments for `make` contains `NO_CBLAS=0` and `NO_LAPACK=0`.
+Note, that OpenBLAS may be compiled without CBLAS and/or LAPACK API. Check that arguments for `make` contain `NO_CBLAS=0` and `NO_LAPACK=0`.
 
 The following instruction uses SDL format for dub configurations.
 
