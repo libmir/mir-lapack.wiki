@@ -66,6 +66,12 @@ subConfiguraiton "mir-blas" "blas"
 
 ### Windows + [Intel MKL](https://software.intel.com/en-us/mkl)
 
+Both 32bit and 64bit executables can be build with both DMD and LDC.
+To build 32bit executable with DUB and DMD `x86_mscoff` architecture must be specified:
+```sh
+$ dub build --arch=x86_mscoff ...
+```
+
 There is predefined single thread configuration for Intel MKL:
 
 ```sdl
