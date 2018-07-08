@@ -1,0 +1,63 @@
+[mir-blas](https://github.com/libmir/mir-blas) requires a library with CBLAS ABI. [mir-lapack](https://github.com/libmir/mir-lapack) requires a library with LAPACK ABI. Almost all LAPACK and CBLAS implementations requires BLAS ABI.
+
+The default library that combines all ABIs is [OpenBLAS](https://github.com/xianyi/OpenBLAS).
+
+Note, that OpenBLAS may be compiled without CBLAS and/or LAPACK API. Check that arguments for `make` contains `NO_CBLAS=0` and `NO_LAPACK=0`.
+
+The following instruction uses SDL format for dub configurations.
+
+#### Ubuntu
+```sh
+$ sudo apt install libopenblas-dev
+```
+
+The default configution for `mir-blas` and `mir-lapack` is `"openblas"`
+
+Note: Ubuntu Trusty and previous has deprecated OpenBLAS that may not have all required for you ABI. For deprecated ubuntu use `liblapack-dev` instead and add the following sub configuration in your project
+
+```
+# in dub.sdl
+subConfiguraiton "mir-lapack" "blas"
+```
+
+or, if `mir-lapack` is not used
+
+```
+# in dub.sdl
+subConfiguraiton "mir-blas" "blas"
+```
+
+#### Linux with separate `libcblas`
+
+If your linux distribution setup has both `libblas` and `libcblas` then use
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-lapack" "threelib"
+```
+
+or, if `mir-lapack` is not used
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-blas" "twolib"
+```
+
+#### macOS
+
+```sh
+$ brew install openblas
+$ brew link openblas
+```
+or link with Apple Accelerate:
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-lapack" "blas"
+```
+
+or, if `mir-lapack` is not used
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-blas" "blas"
+```
