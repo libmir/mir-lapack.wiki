@@ -43,12 +43,14 @@ subConfiguraiton "mir-blas" "twolib"
 ```
 
 ### macOS
+Install OpenBLAS using [brew package manager](http://brew.io/).
 
 ```sh
 $ brew install openblas
 $ brew link openblas
 ```
-or link with Apple Accelerate:
+
+O†r link with Apple Accelerate:
 
 ```sdl
 # in dub.sdl
@@ -62,4 +64,40 @@ or, if `mir-lapack` is not used
 subConfiguraiton "mir-blas" "blas"
 ```
 
-### Windows 
+### Windows + [Intel MKL](https://software.intel.com/en-us/mkl)
+
+There is predefined single thread configuration for Intel MKL:
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-lapack" "mkl-sequential"
+```
+or, if `mir-lapack` is not used
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-blas" "mkl-sequential"
+```
+
+[Library path](https://msdn.microsoft.com/ru-ru/library/1xhzskbe.aspx) may need to be specified for MSVC linker.
+```sdl
+# in dub.sdl
+lflags "/LIBPATH:<PATH_TO_REQUIRED_LIBS>"
+```
+
+### Custom configuration
+
+To specify your own libraries use: 
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-lapack" "zerolib"
+libs "<YOUR_LIB1>" "<YOUR_LIB2>" ...
+```
+or, if `mir-lapack` is not used
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-blas" "zerolib"
+libs "<YOUR_LIB1>" "<YOUR_LIB2>" ...
+```
