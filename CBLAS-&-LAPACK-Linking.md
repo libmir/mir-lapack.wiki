@@ -6,7 +6,7 @@ Note, that OpenBLAS may be compiled without CBLAS and/or LAPACK API. Check that 
 
 The following instruction uses SDL format for dub configurations.
 
-#### Ubuntu
+### Ubuntu
 ```sh
 $ sudo apt install libopenblas-dev
 ```
@@ -27,7 +27,7 @@ or, if `mir-lapack` is not used
 subConfiguraiton "mir-blas" "blas"
 ```
 
-#### Linux with separate `libcblas`
+### Linux with separate `libcblas`
 
 If your linux distribution setup has both `libblas` and `libcblas` then use
 ```sdl
@@ -42,7 +42,7 @@ or, if `mir-lapack` is not used
 subConfiguraiton "mir-blas" "twolib"
 ```
 
-#### macOS
+### macOS
 
 ```sh
 $ brew install openblas
@@ -61,3 +61,5 @@ or, if `mir-lapack` is not used
 # in dub.sdl
 subConfiguraiton "mir-blas" "blas"
 ```
+
+### Windows 
