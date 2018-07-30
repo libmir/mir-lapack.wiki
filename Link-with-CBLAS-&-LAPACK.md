@@ -1,10 +1,44 @@
 [mir-blas](https://github.com/libmir/mir-blas) requires a library with CBLAS ABI. [mir-lapack](https://github.com/libmir/mir-lapack) requires a library with LAPACK ABI. Almost all LAPACK and CBLAS implementations requires BLAS ABI.
 
-The default library that combines all ABIs is [OpenBLAS](https://github.com/xianyi/OpenBLAS).
+The default library for Posix systems that combines all ABIs is [OpenBLAS](https://github.com/xianyi/OpenBLAS).
+Intel MKL is default in Windows.
 
 Note, that OpenBLAS may be compiled without CBLAS and/or LAPACK API. Check that arguments for `make` contain `NO_CBLAS=0` and `NO_LAPACK=0`.
 
+Intel MKL is free to use, but it requires registration to download.
+
 The following instruction uses SDL format for dub configurations.
+
+### Windows + [Intel MKL](https://software.intel.com/en-us/mkl)
+
+Both 32bit and 64bit executables can be build with both DMD and LDC.
+To build 32bit executable with DUB and DMD `x86_mscoff` architecture must be specified:
+```sh
+$ dub build --arch=x86_mscoff ...
+```
+
+There are predefined configuration for Intel MKL. For example, single thread, LP, static:
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-lapack" "mkl-sequential"
+```
+or, if `mir-lapack` is not used
+
+```sdl
+# in dub.sdl
+subConfiguraiton "mir-blas" "mkl-sequential"
+```
+
+[Library path](https://msdn.microsoft.com/ru-ru/library/1xhzskbe.aspx) may need to be specified for MSVC linker.
+Mir uses default installation paths, but it may be overridden. 
+```sdl
+# in dub.sdl
+lflags "/LIBPATH:<PATH_TO_REQUIRED_LIBS>"
+```
+
+See also [dub.sdl for mir-blas](https://github.com/libmir/mir-blas/blob/master/dub.sdl).
+
 
 ### Ubuntu
 ```sh
@@ -62,33 +96,6 @@ or, if `mir-lapack` is not used
 ```sdl
 # in dub.sdl
 subConfiguraiton "mir-blas" "blas"
-```
-
-### Windows + [Intel MKL](https://software.intel.com/en-us/mkl)
-
-Both 32bit and 64bit executables can be build with both DMD and LDC.
-To build 32bit executable with DUB and DMD `x86_mscoff` architecture must be specified:
-```sh
-$ dub build --arch=x86_mscoff ...
-```
-
-There is predefined single thread configuration for Intel MKL:
-
-```sdl
-# in dub.sdl
-subConfiguraiton "mir-lapack" "mkl-sequential"
-```
-or, if `mir-lapack` is not used
-
-```sdl
-# in dub.sdl
-subConfiguraiton "mir-blas" "mkl-sequential"
-```
-
-[Library path](https://msdn.microsoft.com/ru-ru/library/1xhzskbe.aspx) may need to be specified for MSVC linker.
-```sdl
-# in dub.sdl
-lflags "/LIBPATH:<PATH_TO_REQUIRED_LIBS>"
 ```
 
 ### Custom configuration
