@@ -1,4 +1,4 @@
-[mir-blas](https://github.com/libmir/mir-blas) requires a library with CBLAS ABI. [mir-lapack](https://github.com/libmir/mir-lapack) requires a library with LAPACK ABI. Almost all LAPACK and CBLAS implementations requires BLAS ABI.
+[mir-blas](https://github.com/libmir/mir-blas) requires a library with CBLAS ABI. [mir-lapack](https://github.com/libmir/mir-lapack) requires a library with LAPACK ABI. Almost all LAPACK and CBLAS implementations require BLAS ABI.
 
 The default library for Posix systems that combines all ABIs is [OpenBLAS](https://github.com/xianyi/OpenBLAS).
 Intel MKL is default in Windows.
@@ -11,7 +11,7 @@ The following instruction uses SDL format for dub configurations.
 
 ### Windows + [Intel MKL](https://software.intel.com/en-us/mkl)
 
-Both 32bit and 64bit executables can be build with both DMD and LDC.
+Both 32bit and 64bit executables can be built with both DMD and LDC.
 To build 32bit executable with DUB and DMD `x86_mscoff` architecture must be specified:
 ```sh
 $ dub build --arch=x86_mscoff ...
@@ -63,7 +63,7 @@ subConfiguraiton "mir-blas" "blas"
 
 ### Linux with separate `libcblas`
 
-If your linux distribution setup has both `libblas` and `libcblas` then use
+If your Linux distribution setup has both `libblas` and `libcblas` then use
 ```sdl
 # in dub.sdl
 subConfiguraiton "mir-lapack" "threelib"
@@ -84,7 +84,7 @@ $ brew install openblas
 $ brew link openblas
 ```
 
-O†r link with Apple Accelerate:
+or link with Apple Accelerate:
 
 ```sdl
 # in dub.sdl
