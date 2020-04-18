@@ -21,13 +21,13 @@ There are predefined configuration for Intel MKL. For example, single thread, LP
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-lapack" "mkl-sequential"
+subConfiguration "mir-lapack" "mkl-sequential"
 ```
 or, if `mir-lapack` is not used
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-blas" "mkl-sequential"
+subConfiguration "mir-blas" "mkl-sequential"
 ```
 
 [Library path](https://msdn.microsoft.com/ru-ru/library/1xhzskbe.aspx) may need to be specified for MSVC linker.
@@ -45,20 +45,20 @@ See also [dub.sdl for mir-blas](https://github.com/libmir/mir-blas/blob/master/d
 $ sudo apt install libopenblas-dev
 ```
 
-The default configution for `mir-blas` and `mir-lapack` is `"openblas"`
+The default configuration for `mir-blas` and `mir-lapack` is `"openblas"`
 
 Note: Ubuntu Trusty and previous has deprecated OpenBLAS that may not have all required for you ABI. For deprecated ubuntu use `liblapack-dev` instead and add the following sub configuration in your project
 
 ```
 # in dub.sdl
-subConfiguraiton "mir-lapack" "blas"
+subConfiguration "mir-lapack" "blas"
 ```
 
 or, if `mir-lapack` is not used
 
 ```
 # in dub.sdl
-subConfiguraiton "mir-blas" "blas"
+subConfiguration "mir-blas" "blas"
 ```
 
 ### Linux with separate `libcblas`
@@ -66,14 +66,14 @@ subConfiguraiton "mir-blas" "blas"
 If your Linux distribution setup has both `libblas` and `libcblas` then use
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-lapack" "threelib"
+subConfiguration "mir-lapack" "threelib"
 ```
 
 or, if `mir-lapack` is not used
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-blas" "twolib"
+subConfiguration "mir-blas" "twolib"
 ```
 
 ### macOS
@@ -88,14 +88,14 @@ or link with Apple Accelerate:
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-lapack" "blas"
+subConfiguration "mir-lapack" "blas"
 ```
 
 or, if `mir-lapack` is not used
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-blas" "blas"
+subConfiguration "mir-blas" "blas"
 ```
 
 ### Custom configuration
@@ -104,13 +104,13 @@ To specify your own libraries use:
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-lapack" "zerolib"
+subConfiguration "mir-lapack" "zerolib"
 libs "<YOUR_LIB1>" "<YOUR_LIB2>" ...
 ```
 or, if `mir-lapack` is not used
 
 ```sdl
 # in dub.sdl
-subConfiguraiton "mir-blas" "zerolib"
+subConfiguration "mir-blas" "zerolib"
 libs "<YOUR_LIB1>" "<YOUR_LIB2>" ...
 ```
