@@ -61,6 +61,11 @@ or, if `mir-lapack` is not used
 subConfiguration "mir-blas" "blas"
 ```
 
+### Arch Linux
+
+Install the [openblas-lapack](https://aur.archlinux.org/packages/openblas-lapack/) package from the [AUR](https://aur.archlinux.org/).
+
+
 ### Linux with separate `libcblas`
 
 If your Linux distribution setup has both `libblas` and `libcblas` then use
